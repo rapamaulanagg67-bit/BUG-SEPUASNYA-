@@ -1,0 +1,1071 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOIDAPPS — Security Lab Demo</title>
+
+<style>
+:root{
+  --bg:#06070a;
+  --panel:#0d1017;
+  --panel2:#111620;
+  --line:#252d3c;
+  --cyan:#00e5ff;
+  --purple:#9b5cff;
+  --green:#00e676;
+  --yellow:#ffcc00;
+  --red:#ff3d5a;
+  --text:#f2f5ff;
+  --muted:#8791a7;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Inter,system-ui,Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(0,229,255,.08),transparent 25%),
+    radial-gradient(circle at 80% 20%,rgba(155,92,255,.10),transparent 30%),
+    var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,.018) 0 1px,
+    transparent 1px 4px
+  );
+  z-index:99;
+}
+
+header{
+  height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  border-bottom:1px solid var(--line);
+  background:rgba(6,7,10,.88);
+  backdrop-filter:blur(15px);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--cyan);
+  border-radius:12px;
+  background:linear-gradient(135deg,rgba(0,229,255,.2),rgba(155,92,255,.2));
+  box-shadow:0 0 25px rgba(0,229,255,.25);
+  font-weight:900;
+  color:var(--cyan);
+}
+
+.brand h1{
+  font-size:20px;
+  letter-spacing:3px;
+}
+
+.brand small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  color:var(--green);
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+}
+
+.container{
+  width:min(1150px,92%);
+  margin:35px auto;
+}
+
+.hero{
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:linear-gradient(135deg,rgba(0,229,255,.06),rgba(155,92,255,.05));
+}
+
+.badge{
+  display:inline-block;
+  padding:7px 11px;
+  border:1px solid var(--cyan);
+  border-radius:99px;
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.hero h2{
+  margin-top:15px;
+  font-size:clamp(28px,6vw,55px);
+}
+
+.hero h2 span{
+  color:var(--cyan);
+}
+
+.hero p{
+  margin-top:12px;
+  color:var(--muted);
+  max-width:700px;
+  line-height:1.7;
+}
+
+.notice{
+  margin-top:20px;
+  padding:14px;
+  border-left:3px solid var(--yellow);
+  background:rgba(255,204,0,.06);
+  color:#ffe595;
+  border-radius:8px;
+  font-size:13px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:20px;
+  margin-top:25px;
+}
+
+.card{
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:linear-gradient(180deg,var(--panel),#090b10);
+}
+
+.card-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.card-title h3{
+  font-size:16px;
+}
+
+.card-title span{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.input-group{
+  margin-bottom:15px;
+}
+
+label{
+  display:block;
+  margin-bottom:8px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+input,select{
+  width:100%;
+  padding:14px;
+  color:white;
+  background:#080a0e;
+  border:1px solid var(--line);
+  border-radius:10px;
+  outline:none;
+}
+
+input:focus,select:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(0,229,255,.08);
+}
+
+.row{
+  display:flex;
+  gap:10px;
+}
+
+.row > *{
+  flex:1;
+}
+
+button{
+  border:none;
+  cursor:pointer;
+  transition:.2s;
+  font-weight:700;
+}
+
+.btn{
+  padding:13px 18px;
+  border-radius:10px;
+  background:#18202c;
+  color:white;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+}
+
+.btn-cyan{
+  background:var(--cyan);
+  color:#001014;
+}
+
+.btn-purple{
+  background:var(--purple);
+  color:white;
+}
+
+.btn-green{
+  background:var(--green);
+  color:#001b0e;
+}
+
+.btn-red{
+  background:var(--red);
+  color:white;
+}
+
+.pairing{
+  padding:20px;
+  text-align:center;
+  border:1px dashed var(--purple);
+  border-radius:15px;
+  background:rgba(155,92,255,.05);
+}
+
+.code{
+  margin:15px 0;
+  padding:15px;
+  border-radius:10px;
+  background:#050508;
+  color:var(--cyan);
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:5px;
+}
+
+.sender-list{
+  margin-top:20px;
+  display:grid;
+  gap:10px;
+}
+
+.sender-item{
+  padding:12px;
+  border:1px solid var(--line);
+  background:#0a0d12;
+  border-radius:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.sender-info b{
+  display:block;
+  font-size:13px;
+}
+
+.sender-info small{
+  color:var(--muted);
+}
+
+.tag{
+  padding:5px 8px;
+  border-radius:6px;
+  font-size:10px;
+  font-weight:bold;
+}
+
+.private{
+  color:#d9c5ff;
+  background:rgba(155,92,255,.15);
+}
+
+.public{
+  color:#9de7ff;
+  background:rgba(0,229,255,.12);
+}
+
+.menu-section{
+  margin-top:25px;
+}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.tool{
+  position:relative;
+  overflow:hidden;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--panel);
+  min-height:155px;
+}
+
+.tool::after{
+  content:"SIMULATION ONLY";
+  position:absolute;
+  right:-28px;
+  top:14px;
+  transform:rotate(35deg);
+  color:rgba(255,61,90,.18);
+  font-size:9px;
+  font-weight:900;
+}
+
+.tool h3{
+  font-size:15px;
+  margin-bottom:8px;
+}
+
+.tool p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  min-height:40px;
+}
+
+.tool button{
+  margin-top:14px;
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  background:#17202a;
+  color:#dbe4f0;
+  border:1px solid #283343;
+}
+
+.tool button:hover{
+  border-color:var(--cyan);
+}
+
+.safe{
+  color:var(--green);
+  font-size:11px;
+  margin-top:10px;
+}
+
+.console{
+  margin-top:25px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  background:#030405;
+}
+
+.console-header{
+  padding:12px 16px;
+  background:#0e1118;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+}
+
+.console-body{
+  min-height:220px;
+  max-height:350px;
+  overflow:auto;
+  padding:18px;
+  font-family:monospace;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.log-ok{color:var(--green)}
+.log-info{color:var(--cyan)}
+.log-warn{color:var(--yellow)}
+.log-demo{color:var(--purple)}
+
+footer{
+  padding:40px 5%;
+  text-align:center;
+  color:#687084;
+  font-size:11px;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(0,0,0,.78);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.modal-box{
+  width:min(450px,100%);
+  padding:28px;
+  border:1px solid var(--purple);
+  border-radius:22px;
+  background:#0a0d13;
+  box-shadow:0 0 60px rgba(155,92,255,.2);
+  text-align:center;
+}
+
+.modal-box h2{
+  margin-bottom:12px;
+}
+
+.modal-box p{
+  color:var(--muted);
+  line-height:1.6;
+  font-size:13px;
+}
+
+.modal-actions{
+  display:flex;
+  gap:10px;
+  margin-top:22px;
+}
+
+.modal-actions button{
+  flex:1;
+}
+
+.toast{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:200;
+  padding:14px 18px;
+  border-radius:10px;
+  background:#111722;
+  border:1px solid var(--line);
+  color:white;
+  transform:translateY(120px);
+  transition:.3s;
+}
+
+.toast.show{
+  transform:translateY(0);
+}
+
+@media(max-width:800px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .menu-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:500px){
+  .menu-grid{
+    grid-template-columns:1fr;
+  }
+
+  .brand h1{
+    font-size:15px;
+  }
+
+  .status{
+    font-size:9px;
+  }
+
+  .row{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">V</div>
+    <div>
+      <h1>VOIDAPPS</h1>
+      <small>SECURITY LAB • VISUAL DEMO</small>
+    </div>
+  </div>
+
+  <div class="status">
+    <span class="dot"></span>
+    SAFE DEMO ONLINE
+  </div>
+</header>
+
+<div class="container">
+
+  <section class="hero">
+    <div class="badge">VOIDAPPS CONTROL PANEL</div>
+
+    <h2>SIMULATION <span>LAB</span></h2>
+
+    <p>
+      Dashboard visual bergaya cyber untuk demonstrasi antarmuka.
+      Tidak melakukan bug WhatsApp, spam, banned, crash, sedot kuota,
+      OTP spam, atau serangan jaringan sungguhan.
+    </p>
+
+    <div class="notice">
+      ⚠ Semua menu ofensif pada dashboard ini adalah simulasi UI.
+      Tombol hanya menghasilkan efek visual dan log demonstrasi.
+    </div>
+  </section>
+
+  <div class="grid">
+
+    <!-- ADD SENDER -->
+    <section class="card">
+      <div class="card-title">
+        <h3>ADD SENDER</h3>
+        <span>SIMULATION MODULE</span>
+      </div>
+
+      <div class="input-group">
+        <label>MASUKKAN NOMOR ANDA</label>
+        <input
+          id="phone"
+          type="tel"
+          placeholder="Contoh: 628123456789"
+        >
+      </div>
+
+      <div class="row">
+        <button class="btn btn-purple"
+                onclick="addSender('PRIVATE')">
+          ADDSENDER PRIVATE
+        </button>
+
+        <button class="btn btn-cyan"
+                onclick="addSender('PUBLIC')">
+          SENDER PUBLIC
+        </button>
+      </div>
+
+      <div class="sender-list" id="senderList">
+        <div class="sender-item">
+          <div class="sender-info">
+            <b>Belum ada sender</b>
+            <small>Masukkan nomor untuk simulasi</small>
+          </div>
+          <span class="tag private">IDLE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAIRING -->
+    <section class="card">
+      <div class="card-title">
+        <h3>PAIRING CODE</h3>
+        <span>DEMO</span>
+      </div>
+
+      <div class="pairing">
+        <label>KODE PAIRING</label>
+        <div class="code">RAFF-HTML</div>
+
+        <p style="color:#8791a7;font-size:12px">
+          Kode ini hanya identitas visual simulasi dan tidak
+          terhubung ke WhatsApp.
+        </p>
+
+        <button class="btn btn-purple"
+                style="margin-top:18px"
+                onclick="copyCode()">
+          SALIN KODE
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MENU -->
+  <section class="menu-section">
+    <div class="card-title">
+      <h3>BUG MENU — VISUAL SIMULATION</h3>
+      <span>NO REAL ATTACK</span>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="tool">
+        <h3>⏳ DELAYIN</h3>
+        <p>Simulasi animasi proses dan log delay.</p>
+        <button onclick="confirmTool('DELAYIN')">
+          BUKA MENU
+        </button>
+        <div class="safe">● DEMO AMAN</div>
+      </div>
+
+      <div class="tool">
+        <h3>📶 SEDOT KUOTA</h3>
+        <p>Diganti menjadi simulator pemantauan data.</p>
+        <button onclick="confirmTool('DATA MONITOR')">
+          BUKA MENU
+        </button>
+        <div class="safe">● TIDAK MENGIRIM TRAFIK</div>
+      </div>
+
+      <div class="tool">
+        <h3>💥 CRASHER X</h3>
+        <p>Simulasi efek visual sistem error.</p>
+        <button onclick="confirmTool('CRASHER X')">
+          BUKA MENU
+        </button>
+        <div class="safe">● VISUAL ONLY</div>
+      </div>
+
+      <div class="tool">
+        <h3>🔥 KILL HOT</h3>
+        <p>Mode simulasi peringatan temperatur.</p>
+        <button onclick="confirmTool('KILL HOT')">
+          BUKA MENU
+        </button>
+        <div class="safe">● SENSOR PALSU</div>
+      </div>
+
+      <div class="tool">
+        <h3>👥 BUG GRUP</h3>
+        <p>Simulator pemeriksaan konfigurasi grup.</p>
+        <button onclick="confirmTool('GROUP CHECK')">
+          BUKA MENU
+        </button>
+        <div class="safe">● TIDAK MENGHUBUNGI GRUP</div>
+      </div>
+
+      <div class="tool">
+        <h3>🚫 BANNED WA</h3>
+        <p>Simulator status keamanan akun.</p>
+        <button onclick="confirmTool('ACCOUNT SAFETY')">
+          BUKA MENU
+        </button>
+        <div class="safe">● NO REAL BAN ACTION</div>
+      </div>
+
+      <div class="tool">
+        <h3>📡 WIFI KINER</h3>
+        <p>Demo visual kekuatan koneksi Wi-Fi.</p>
+        <button onclick="confirmTool('WIFI ANALYZER')">
+          BUKA MENU
+        </button>
+        <div class="safe">● SIMULATED DATA</div>
+      </div>
+
+      <div class="tool">
+        <h3>💬 NGL TEST</h3>
+        <p>Simulasi pengujian antarmuka pesan.</p>
+        <button onclick="confirmTool('MESSAGE TEST')">
+          BUKA MENU
+        </button>
+        <div class="safe">● NO SPAM</div>
+      </div>
+
+      <div class="tool">
+        <h3>🌐 NETWORK TEST</h3>
+        <p>Simulator beban jaringan tanpa traffic.</p>
+        <button onclick="confirmTool('NETWORK TEST')">
+          BUKA MENU
+        </button>
+        <div class="safe">● LOCAL VISUAL DEMO</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LOG -->
+  <section class="console">
+    <div class="console-header">
+      VOIDAPPS://SYSTEM_LOG
+    </div>
+
+    <div class="console-body" id="console">
+      <span class="log-info">[SYSTEM]</span>
+      VOIDAPPS visual simulation initialized...<br>
+
+      <span class="log-ok">[SAFE]</span>
+      No real messaging or attack modules loaded...<br>
+
+      <span class="log-demo">[DEMO]</span>
+      Ready for UI interaction...
+    </div>
+  </section>
+
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2 id="modalTitle">MASUK KE MENU?</h2>
+
+    <p id="modalText">
+      Fitur ini hanya simulasi visual. Tidak ada aksi nyata
+      terhadap akun, perangkat, jaringan, atau pihak lain.
+    </p>
+
+    <div class="modal-actions">
+      <button class="btn"
+              onclick="closeModal()">
+        BATAL
+      </button>
+
+      <button class="btn btn-cyan"
+              onclick="enterTool()">
+        MASUK
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  NOTIFIKASI
+</div>
+
+<script>
+const consoleBox = document.getElementById("console");
+const senderList = document.getElementById("senderList");
+const modal = document.getElementById("modal");
+
+let selectedTool = "";
+
+/* =========================
+   ADD SENDER
+========================= */
+
+function addSender(type){
+
+  const phone =
+    document.getElementById("phone")
+    .value
+    .trim();
+
+  if(
+    phone.length < 8 ||
+    !/^[0-9+]+$/.test(phone)
+  ){
+    showToast(
+      "❌ ADDSENDER GAGAL — Nomor tidak valid",
+      "error"
+    );
+
+    addLog(
+      "[FAILED] Invalid sender input",
+      "warn"
+    );
+
+    return;
+  }
+
+  senderList.innerHTML = `
+    <div class="sender-item">
+      <div class="sender-info">
+        <b>${escapeHtml(phone)}</b>
+        <small>Sender simulation active</small>
+      </div>
+
+      <span class="tag ${
+        type === "PRIVATE"
+        ? "private"
+        : "public"
+      }">
+        ${type}
+      </span>
+    </div>
+  `;
+
+  showToast(
+    "✓ ADDSENDER SUKSES — " + type,
+    "success"
+  );
+
+  addLog(
+    "[SUCCESS] Sender simulation added: "
+    + phone + " [" + type + "]",
+    "ok"
+  );
+
+  document.getElementById("phone").value = "";
+}
+
+
+/* =========================
+   COPY PAIRING
+========================= */
+
+function copyCode(){
+
+  const code = "RAFF-HTML";
+
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(code);
+  }
+
+  showToast(
+    "✓ KODE PAIRING DISALIN: RAFF-HTML",
+    "success"
+  );
+
+  addLog(
+    "[DEMO] Pairing code copied locally",
+    "info"
+  );
+}
+
+
+/* =========================
+   CONFIRM TOOL
+========================= */
+
+function confirmTool(tool){
+
+  selectedTool = tool;
+
+  document.getElementById("modalTitle")
+    .textContent =
+    "MASUK KE " + tool + "?";
+
+  document.getElementById("modalText")
+    .textContent =
+    "Anda akan membuka simulasi visual " +
+    tool +
+    ". Tidak ada aksi nyata yang dijalankan.";
+
+  modal.classList.add("show");
+}
+
+function closeModal(){
+  modal.classList.remove("show");
+}
+
+function enterTool(){
+
+  modal.classList.remove("show");
+
+  addLog(
+    "[DEMO] Opening simulation: "
+    + selectedTool,
+    "demo"
+  );
+
+  showToast(
+    "✓ MENU " +
+    selectedTool +
+    " SIMULATION AKTIF",
+    "success"
+  );
+
+  runSimulation(selectedTool);
+}
+
+
+/* =========================
+   SAFE SIMULATION
+========================= */
+
+function runSimulation(tool){
+
+  const stages = [
+    "Loading visual module...",
+    "Preparing demo environment...",
+    "Generating simulated telemetry...",
+    "Rendering interface...",
+    "Simulation completed safely."
+  ];
+
+  let index = 0;
+
+  const interval = setInterval(() => {
+
+    if(index >= stages.length){
+
+      clearInterval(interval);
+
+      addLog(
+        "[SAFE] " +
+        tool +
+        " completed — no real action performed",
+        "ok"
+      );
+
+      return;
+    }
+
+    addLog(
+      "[" + tool + "] " + stages[index],
+      index === stages.length - 1
+        ? "ok"
+        : "info"
+    );
+
+    index++;
+
+  }, 500);
+}
+
+
+/* =========================
+   CONSOLE
+========================= */
+
+function addLog(message,type="info"){
+
+  const time =
+    new Date()
+    .toLocaleTimeString("id-ID");
+
+  const classes = {
+    ok:"log-ok",
+    info:"log-info",
+    warn:"log-warn",
+    demo:"log-demo"
+  };
+
+  const line =
+    document.createElement("div");
+
+  line.className =
+    classes[type] || "log-info";
+
+  line.textContent =
+    "[" + time + "] " + message;
+
+  consoleBox.appendChild(line);
+
+  consoleBox.scrollTop =
+    consoleBox.scrollHeight;
+}
+
+
+/* =========================
+   TOAST
+========================= */
+
+let toastTimer;
+
+function showToast(message,type){
+
+  const toast =
+    document.getElementById("toast");
+
+  toast.textContent = message;
+
+  if(type === "error"){
+    toast.style.borderColor =
+      "var(--red)";
+  }else{
+    toast.style.borderColor =
+      "var(--green)";
+  }
+
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  },3000);
+}
+
+
+/* =========================
+   HTML SAFETY
+========================= */
+
+function escapeHtml(text){
+
+  const div =
+    document.createElement("div");
+
+  div.textContent = text;
+
+  return div.innerHTML;
+}
+
+
+/* =========================
+   BACKGROUND DEMO LOGS
+========================= */
+
+setInterval(() => {
+
+  const logs = [
+    "Visual system heartbeat OK",
+    "Demo firewall status: protected",
+    "No external attack traffic",
+    "UI telemetry refreshed",
+    "Safe simulation mode enabled"
+  ];
+
+  const message =
+    logs[
+      Math.floor(
+        Math.random() * logs.length
+      )
+    ];
+
+  addLog(
+    "[SYSTEM] " + message,
+    "info"
+  );
+
+},12000);
+
+
+/* CLOSE MODAL ON OUTSIDE CLICK */
+
+modal.addEventListener(
+  "click",
+  function(event){
+
+    if(event.target === modal){
+      closeModal();
+    }
+
+  }
+);
+</script>
+
+</body>
+</html>
+```
